@@ -37,6 +37,7 @@ def build(origin, preview=False):
             content = "User-agent: *\nAllow: /\n"
         (out / name).write_text(content, encoding="utf-8")
     shutil.copytree(ROOT / "saria-calculator", out / "saria-calculator")
+    shutil.copytree(ROOT / "accounts", out / "accounts")
     mini = out / "saria-calculator/index.html"
     mini_content = mini.read_text(encoding="utf-8").replace(OLD, new)
     if preview:
